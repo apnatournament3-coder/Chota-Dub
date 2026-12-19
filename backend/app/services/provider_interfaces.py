@@ -1,0 +1,19 @@
+"""Provider interfaces (replaceable adapters). No implementations hardcode secrets."""
+
+from typing import Protocol, Any
+
+
+class StorageProvider(Protocol):
+    def sign_upload(self, object_key: str, content_type: str) -> str: ...
+    def sign_download(self, object_key: str) -> str: ...
+
+
+class JobQueueProvider(Protocol):
+    def enqueue(self, job_id: str) -> None: ...
+    def poll(self) -> dict | None: ...
+
+
+class ModelProvider(Protocol):
+    name: str
+    def is_available(self) -> bool: ...
+    def run(self, **kwargs: Any) -> dict: ...

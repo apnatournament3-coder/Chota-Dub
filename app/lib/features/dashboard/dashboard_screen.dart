@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../projects/projects_screen.dart';
+import '../auth/login_screen.dart';
 import '../../core/config.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -12,6 +13,13 @@ class DashboardScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Chota Dub Studio'),
         actions: [
+          TextButton.icon(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const LoginScreen()),
+            ),
+            icon: const Icon(Icons.person),
+            label: const Text('Sign in'),
+          ),
           TextButton.icon(
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const ProjectsScreen()),
