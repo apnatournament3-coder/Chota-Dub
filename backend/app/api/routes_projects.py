@@ -29,3 +29,12 @@ def list_projects(user_id: str = Depends(get_current_user_id)):
     sb = get_supabase()
     res = sb.table("projects").select("*").eq("owner_id", user_id).order("created_at", desc=True).execute()
     return res.data or []
+
+@router.get("/{project_id}")
+def get_project(project_id: str, user_id: str = Depends(get_current_user_id)):
+    sb = get_supabase()
+    res = sb.table("projects").select("*").eq("id", project_id).eq("owner_id", user_id).limit(1).execute()
+    if not res.data:
+        raise HTTPException(status_code=404, detail="Project not found.")
+    return res.data[0]
+
