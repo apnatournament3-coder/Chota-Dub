@@ -48,3 +48,13 @@ flutter build apk --release  # android (needs Android SDK)
 - No secrets committed. Use `.env` locally only.
 - No paid services/auto-upgrades.
 - Original media is never overwritten.
+
+## Local Phase 2 test (no cloud, no AI models)
+```sh
+TMP="${TMPDIR:-/data/user/0/ai.antigem/files/usr/tmp/opencode}"
+# create a tiny test video (ffmpeg required)
+ffmpeg -y -f lavfi -i testsrc=duration=1:size=320x240:rate=24 -f lavfi -i sine=frequency=440:duration=1 -shortest "$TMP/test.mp4"
+# run local media-prep worker (probe + audio extract). Original untouched.
+PYTHONPATH=backend python3 -m app.workers.run_local "$TMP/test.mp4" "$TMP/out"
+# outputs: probe.json, <name>.audio.wav, checkpoint.json
+```
